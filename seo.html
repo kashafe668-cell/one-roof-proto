@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Optimization — KE Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#04060a; --panel:rgba(255,255,255,0.06); --edge:rgba(255,255,255,0.12); --accent:#35ffe0; --accent-2:#ffba6a; --muted:#9fb4cc; --white:#f8fbff; --radius:18px; }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:"Space Grotesk","Manrope",system-ui,sans-serif;background:radial-gradient(circle at 20% 20%,#0b1422,#05080f 45%,#010104 100%);color:var(--white);min-height:100vh;overflow-x:hidden;}
+    a{color:inherit;text-decoration:none;}
+    main{position:relative;z-index:2;}
+    #bgCanvas{position:fixed;inset:0;z-index:0;}
+    header{position:sticky;top:0;z-index:3;backdrop-filter:blur(12px);background:rgba(5,8,15,0.8);border-bottom:1px solid var(--edge);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;}
+    .brand-mark{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#041014;font-weight:800;}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;border:1px solid var(--edge);background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#071015;font-weight:600;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 10px 30px rgba(53,255,224,0.22);}
+    .btn.secondary{background:transparent;color:var(--white);box-shadow:none;}
+    .btn:hover{transform:translateY(-2px);}
+    .shell{max-width:1100px;margin:0 auto;padding:80px 20px 120px;}
+    .eyebrow{display:inline-flex;gap:8px;padding:8px 14px;border:1px solid var(--edge);border-radius:999px;color:var(--muted);background:rgba(255,255,255,0.04);}
+    h1{margin:16px 0 10px;font-size:clamp(2.4rem,4vw,3.4rem);letter-spacing:-0.03em;}
+    p{color:var(--muted);line-height:1.6;margin:0 0 14px;}
+    .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;align-items:center;}
+    .glass{background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius);padding:20px;box-shadow:0 15px 60px rgba(0,0,0,0.4);}
+    .image{border-radius:var(--radius);overflow:hidden;border:1px solid var(--edge);box-shadow:0 15px 60px rgba(0,0,0,0.35);}
+    .image img{width:100%;height:100%;object-fit:cover;display:block;}
+    .list{display:grid;gap:12px;margin:16px 0;}
+    .pill{display:inline-flex;padding:10px 14px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,0.05);color:var(--muted);font-weight:600;}
+    .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px;}
+    .metric{padding:16px;border:1px solid var(--edge);border-radius:var(--radius);background:rgba(255,255,255,0.04);}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px;}
+    .card{padding:16px;border-radius:var(--radius);border:1px solid var(--edge);background:rgba(255,255,255,0.05);}
+    footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--edge);color:var(--muted);}
+    .socials{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;}
+    .social{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,0.04);cursor:pointer;}
+    .social img{width:28px;height:28px;}
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <header>
+    <div class="brand"><span class="brand-mark">KE</span><span>KE Agency</span></div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <a class="btn secondary" href="index.html">← Home</a>
+      <a class="btn" href="#contact">Book a Call</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Capability · SEO Optimization</div>
+        <h1>Technical rigor plus content engines that keep you ranking.</h1>
+        <p>We fix crawl, speed, and schema, then build content that compounds. Clear roadmaps, briefs writers love, and dashboards that track the climb.</p>
+        <div class="list">
+          <span class="pill">Technical audits & fixes</span>
+          <span class="pill">Schema & internal linking</span>
+          <span class="pill">Topic clusters & briefs</span>
+          <span class="pill">Search intent landing pages</span>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>+188%</strong><br><span style="color:var(--muted)">Organic sessions YoY</span></div>
+          <div class="metric"><strong>-41%</strong><br><span style="color:var(--muted)">Bounce after speed fixes</span></div>
+          <div class="metric"><strong>72</strong><br><span style="color:var(--muted)">Priority keywords to top 3</span></div>
+        </div>
+      </div>
+      <div class="glass image">
+        <img src="https://picsum.photos/800/600?seo" alt="SEO preview">
+      </div>
+    </section>
+
+    <section class="glass" style="margin-top:32px;">
+      <h3 style="margin-top:0;">What’s inside</h3>
+      <div class="cards">
+        <div class="card"><strong>Site health</strong><br><p>Core Web Vitals, crawl budgets, canonical and sitemap hygiene.</p></div>
+        <div class="card"><strong>Schema & snippets</strong><br><p>Rich results setup: FAQ, product, how-to, and breadcrumbs.</p></div>
+        <div class="card"><strong>Content engine</strong><br><p>Briefs, outlines, and editorial cadence tied to keyword priority.</p></div>
+        <div class="card"><strong>Link architecture</strong><br><p>Internal maps and partner playbooks for authority and depth.</p></div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <h4 style="margin:0 0 8px;">Connect</h4>
+      <p>Pick your channel; we respond fast.</p>
+      <div class="socials">
+        <div class="social" onclick="window.open('https://instagram.com/YOUR_INSTAGRAM','_blank')">
+          <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"><span>Instagram</span>
+        </div>
+        <div class="social" onclick="window.open('https://wa.me/YOUR_NUMBER','_blank')">
+          <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"><span>WhatsApp</span>
+        </div>
+        <div class="social" onclick="window.open('https://linkedin.com/in/YOUR_LINKEDIN','_blank')">
+          <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn"><span>LinkedIn</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    const canvas = document.getElementById("bgCanvas");
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 6;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    function makeStar(points = 5, outer = 1.05, inner = 0.45) {
+      const shape = new THREE.Shape();
+      const step = Math.PI / points;
+      shape.moveTo(outer, 0);
+      for (let i = 1; i < points * 2; i++) {
+        const radius = i % 2 === 0 ? outer : inner;
+        const angle = i * step;
+        shape.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
+      }
+      shape.closePath();
+      return new THREE.ExtrudeGeometry(shape, { depth: 0.5, bevelEnabled: true, bevelSegments: 1, steps: 1, bevelSize: 0.12, bevelThickness: 0.12 });
+    }
+    const starGeo = makeStar();
+    const starMat = new THREE.MeshPhysicalMaterial({ color: 0xffd27f, emissive: 0x0f2340, metalness: 0.55, roughness: 0.25 });
+    const star = new THREE.Mesh(starGeo, starMat);
+    star.position.set(-1.4, 0.6, -2.5);
+    scene.add(star);
+
+    const starEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(starGeo),
+      new THREE.LineBasicMaterial({ color: 0xffd27f, transparent: true, opacity: 0.22 })
+    );
+    starEdges.position.copy(star.position);
+    scene.add(starEdges);
+
+    const orbitStars = [];
+    const orbitMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    for (let i = 0; i < 8; i++) {
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), orbitMat);
+      const r = 3 + Math.random() * 1.2;
+      const s = 0.4 + Math.random() * 0.35;
+      const p = Math.random() * Math.PI * 2;
+      orbitStars.push({ orb, r, s, p });
+      scene.add(orb);
+    }
+
+    const light = new THREE.PointLight(0xffffff, 0.9);
+    light.position.set(4, 4, 6);
+    scene.add(light);
+    scene.add(new THREE.AmbientLight(0x0f1625, 0.8));
+
+    function onResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+    window.addEventListener("resize", onResize);
+
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      star.rotation.y = y * 0.002;
+      star.rotation.x = y * 0.0015;
+      starEdges.rotation.copy(star.rotation);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      star.rotation.y += 0.003;
+      starEdges.rotation.copy(star.rotation);
+      orbitStars.forEach(({ orb, r, s, p }) => {
+        orb.position.x = Math.cos(t * s + p) * r;
+        orb.position.z = Math.sin(t * s + p) * r;
+        orb.position.y = 0.3 * Math.sin(t * s * 0.6 + p * 0.5);
+      });
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

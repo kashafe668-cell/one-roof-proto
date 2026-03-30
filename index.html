@@ -1,0 +1,639 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ONE ROOF</title>
+
+  <!-- Purposeful, bold typefaces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #050608;
+      --panel: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.03);
+      --edge: rgba(255,255,255,0.12);
+      --accent: #35ffe0;
+      --accent-2: #ffba6a;
+      --muted: #a3b4c9;
+      --white: #f8fbff;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", "Manrope", system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 15%, #0b111d 0%, #050608 40%, #010104 100%);
+      color: var(--white);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(800px circle at 15% 20%, rgba(53,255,224,0.08), transparent 55%),
+                  radial-gradient(900px circle at 80% 0%, rgba(255,186,106,0.12), transparent 55%);
+      z-index: 0;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(90deg, rgba(5,6,8,0.9), rgba(5,6,8,0.6));
+      border-bottom: 1px solid var(--edge);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.1rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(130deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #0a0c0f;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: 12px;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+      background: var(--glass);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 600;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #0b0c0f;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 10px 30px rgba(53,255,224,0.25);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--white);
+      border-color: var(--edge);
+      box-shadow: none;
+    }
+
+    .btn:hover { transform: translateY(-2px) scale(1.01); }
+    .btn.secondary:hover { background: var(--glass); }
+
+    section {
+      padding: 110px 22px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--edge);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      letter-spacing: -0.04em;
+    }
+
+    p { color: var(--muted); margin: 12px 0 0; line-height: 1.6; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      align-items: center;
+      min-height: 90vh;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+    }
+
+    .hero .lede {
+      margin-top: 16px;
+      font-size: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .metric {
+      padding: 18px;
+      background: var(--glass);
+      border: 1px solid var(--edge);
+      border-radius: var(--radius);
+    }
+
+    .metric strong { font-size: 1.4rem; }
+
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--edge);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--edge);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.35);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--edge);
+      background: linear-gradient(150deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40% auto auto -40%;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(53,255,224,0.25), transparent 55%);
+      transform: rotate(18deg);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--accent);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 18px;
+      text-align: left;
+    }
+
+    .card h3 { font-size: 1.1rem; }
+
+    .card p {
+      margin: 10px 0 0;
+      font-size: 0.95rem;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .portfolio-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--edge);
+      background: #0d1118;
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.05);
+      transition: transform 0.35s ease;
+    }
+
+    .portfolio-item:hover img { transform: scale(1.05); }
+
+    .portfolio-meta {
+      position: absolute;
+      inset: auto 14px 14px 14px;
+      background: rgba(5,6,8,0.7);
+      border: 1px solid var(--edge);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .testimonial {
+      padding: 22px;
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid var(--edge);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    }
+
+    .testimonial strong { display: block; margin-bottom: 6px; }
+
+    .contact {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .contact-card {
+      text-align: center;
+      padding: 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--edge);
+      background: var(--glass);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+
+    .contact-card img {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 12px;
+    }
+
+    .cta-bar {
+      margin-top: 32px;
+      padding: 26px 24px;
+      border-radius: var(--radius);
+      background: linear-gradient(110deg, rgba(53,255,224,0.15), rgba(255,186,106,0.12));
+      border: 1px solid var(--edge);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 22px 60px;
+      color: var(--muted);
+      border-top: 1px solid var(--edge);
+      background: rgba(5,6,8,0.7);
+    }
+
+    @media (max-width: 720px) {
+      nav { position: sticky; top: 0; }
+      .section-head { flex-direction: column; align-items: flex-start; }
+      .hero { min-height: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="backdrop"></div>
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="page">
+    <nav>
+      <div class="nav-inner">
+        <div class="brand">
+          <span class="brand-mark">OR</span>
+          <span>ONE ROOF</span>
+        </div>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#testimonials">Results</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="btn secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Call</button>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero container">
+        <div>
+          <div class="eyebrow">Growth studio for ambitious brands</div>
+          <h1>We build, launch, and scale digital experiences that outperform.</h1>
+          <p class="lede">Full-stack creative, performance marketing, and product design under one roof. We operate like an embedded team so you move faster and spend smarter.</p>
+          <div class="hero-actions">
+            <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+            <button class="btn secondary" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">View Portfolio</button>
+          </div>
+          <div class="tag-grid">
+            <span class="chip">Acquisition Systems</span>
+            <span class="chip">Product UX</span>
+            <span class="chip">Retention Journeys</span>
+            <span class="chip">Brand Platforms</span>
+          </div>
+          <div class="metrics">
+            <div class="metric"><strong>220%</strong><br><span style="color:var(--muted)">Avg. ROAS lift</span></div>
+            <div class="metric"><strong>47</strong><br><span style="color:var(--muted)">Products launched</span></div>
+            <div class="metric"><strong>15M+</strong><br><span style="color:var(--muted)">Views engineered</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-bottom:12px;">Launch Kit</h3>
+          <p style="margin:0 0 18px;">Strategy, creative, and media in a 30-day sprint to validate or scale your next move.</p>
+          <div class="tag-grid">
+            <span class="chip">Positioning</span>
+            <span class="chip">Design System</span>
+            <span class="chip">Paid Experiments</span>
+            <span class="chip">Automation</span>
+          </div>
+          <div class="hero-actions" style="margin-top:22px;">
+            <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start a sprint</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="services">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Capabilities</div>
+              <h2 style="margin-top:10px;">What we do, end-to-end</h2>
+            </div>
+            <button class="btn secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Talk to us</button>
+          </div>
+
+          <div class="cards">
+            <div class="card" onclick="location.href='smm.html'">
+              <img src="https://picsum.photos/500/300?1" alt="Social Media Marketing">
+              <div class="card-body">
+                <h3>Social Media Marketing</h3>
+                <p>Platform-native creative, calendar planning, and KPI dashboards that make every post accountable.</p>
+              </div>
+            </div>
+
+            <div class="card" onclick="location.href='video.html'">
+              <img src="https://picsum.photos/500/300?2" alt="Video Editing">
+              <div class="card-body">
+                <h3>Video Editing</h3>
+                <p>Story-first edits, motion design, and hooks engineered to hold attention on any feed.</p>
+              </div>
+            </div>
+
+            <div class="card" onclick="location.href='ads.html'">
+              <img src="https://picsum.photos/500/300?3" alt="Paid Ads">
+              <div class="card-body">
+                <h3>Paid Ads</h3>
+                <p>Testing frameworks, creative rotations, and attribution that convert budget into predictable growth.</p>
+              </div>
+            </div>
+
+            <div class="card" onclick="location.href='uiux.html'">
+              <img src="https://picsum.photos/500/300?4" alt="UI/UX Design">
+              <div class="card-body">
+                <h3>UI/UX Design</h3>
+                <p>Systems, prototypes, and product flows that feel inevitable to your users.</p>
+              </div>
+            </div>
+
+            <div class="card" onclick="location.href='seo.html'">
+              <img src="https://picsum.photos/500/300?5" alt="SEO Optimization">
+              <div class="card-body">
+                <h3>SEO Optimization</h3>
+                <p>Technical audits, content engines, and schema so you rank and stay ranked.</p>
+              </div>
+            </div>
+
+            <div class="card" onclick="location.href='branding.html'">
+              <img src="https://picsum.photos/500/300?6" alt="Brand Strategy">
+              <div class="card-body">
+                <h3>Brand Strategy</h3>
+                <p>Positioning, messaging, and visual systems that give your category a new center of gravity.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Selected work</div>
+              <h2 style="margin-top:10px;">Builds and campaigns we’re proud of</h2>
+            </div>
+          </div>
+          <div class="portfolio-grid">
+            <div class="portfolio-item">
+              <img src="https://picsum.photos/600/400?1" alt="Project 1">
+              <div class="portfolio-meta">
+                <span>Fintech Launchpad</span>
+                <span style="color:var(--accent)">+178% signups</span>
+              </div>
+            </div>
+            <div class="portfolio-item">
+              <img src="https://picsum.photos/600/400?2" alt="Project 2">
+              <div class="portfolio-meta">
+                <span>D2C Growth Engine</span>
+                <span style="color:var(--accent)">4.2x ROAS</span>
+              </div>
+            </div>
+            <div class="portfolio-item">
+              <img src="https://picsum.photos/600/400?3" alt="Project 3">
+              <div class="portfolio-meta">
+                <span>SaaS Demand Gen</span>
+                <span style="color:var(--accent)">-36% CAC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="testimonials">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Proof</div>
+              <h2 style="margin-top:10px;">Partners that keep us honest</h2>
+            </div>
+          </div>
+          <div class="testimonials">
+            <div class="testimonial">
+              <strong>“They operate like an in-house squad.”</strong>
+              <span style="color:var(--muted)">KE Agency rebuilt our funnel in 6 weeks and we doubled qualified demos without increasing spend.</span>
+            </div>
+            <div class="testimonial">
+              <strong>“Creative that actually moves numbers.”</strong>
+              <span style="color:var(--muted)">The paid social system is the cleanest we’ve run—clear testing, fast iteration, transparent dashboards.</span>
+            </div>
+            <div class="testimonial">
+              <strong>“Design with a spine.”</strong>
+              <span style="color:var(--muted)">Our product looks and feels cohesive for the first time; customers mention it unprompted.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Connect</div>
+              <h2 style="margin-top:10px;">Let’s map your next quarter</h2>
+            </div>
+            <button class="btn" onclick="window.open('mailto:hello@keagency.fake','_blank')">Email us</button>
+          </div>
+
+          <div class="contact">
+            <div class="contact-card" onclick="window.open('https://instagram.com/YOUR_INSTAGRAM','_blank')">
+              <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+              <h3>Instagram</h3>
+              <p>Behind-the-scenes drops & launches.</p>
+            </div>
+
+            <div class="contact-card" onclick="window.open('https://wa.me/YOUR_NUMBER','_blank')">
+              <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+              <h3>WhatsApp</h3>
+              <p>Ask a quick question or book a slot.</p>
+            </div>
+
+            <div class="contact-card" onclick="window.open('https://linkedin.com/in/YOUR_LINKEDIN','_blank')">
+              <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn">
+              <h3>LinkedIn</h3>
+              <p>Follow our case studies and open roles.</p>
+            </div>
+          </div>
+
+          <div class="cta-bar">
+            <div>
+              <strong>Ready when you are.</strong>
+              <p style="margin:6px 0 0;">Share your goal, budget, and timing— we’ll reply within one business day.</p>
+            </div>
+            <div class="hero-actions" style="margin:0;">
+              <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Send brief</button>
+              <button class="btn secondary" onclick="window.open('https://cal.com','_blank')">Pick a slot</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> KE Agency — Built for the bold.
+    </footer>
+  </div>
+
+  </script>
+</body>
+</html>
